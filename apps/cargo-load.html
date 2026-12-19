@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нагрузка на ось — проект AutoDex</title>
+<meta name="description" content="Нагрузка на ось: планирование погрузки в 3D, расстановка грузов и расчёт осевых нагрузок. Проект AutoDex для Android.">
+<meta name="title-ru" content="Нагрузка на ось — проект AutoDex">
+<meta name="title-en" content="Axle Load — an AutoDex project">
+<meta name="theme-color" content="#f2ede3">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://aaleksandr8887.github.io/apps/cargo-load.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AutoDex">
+<meta property="og:title" content="Нагрузка на ось — проект AutoDex">
+<meta property="og:description" content="Нагрузка на ось: планирование погрузки в 3D, расстановка грузов и расчёт осевых нагрузок. Проект AutoDex для Android.">
+<meta property="og:url" content="https://aaleksandr8887.github.io/apps/cargo-load.html">
+<meta property="og:image" content="https://aaleksandr8887.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Нагрузка на ось — проект AutoDex">
+<meta name="twitter:description" content="Нагрузка на ось: планирование погрузки в 3D, расстановка грузов и расчёт осевых нагрузок. Проект AutoDex для Android.">
+<meta name="twitter:image" content="https://aaleksandr8887.github.io/assets/img/og.png">
+<meta name="description-en" content="Custom mobile app development. Explore AutoDex projects and discuss your idea.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/studio.css">
+<script>(function(){try{var d=document.documentElement;d.classList.add('js');var q=new URLSearchParams(location.search).get('lang');var s=localStorage.getItem('autodex:lang');var l=(q==='en'||q==='ru')?q:((s==='en'||s==='ru')?s:(/^en/i.test(navigator.language||'')?'en':'ru'));if(q==='en'||q==='ru'){localStorage.setItem('autodex:lang',q);}d.setAttribute('data-lang',l);d.setAttribute('lang',l);}catch(e){}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AutoDex","url":"https://aaleksandr8887.github.io","email":"autodex.support@gmail.com","description":"Независимая студия мобильных приложений: сервисные книжки, справочники и расчёты для Android.","sameAs":["https://t.me/Autodex19"]}</script>
+</head>
+<body class="project-cargo">
+<a class="skip" href="#main"><span class="i18n-ru" lang="ru">Перейти к содержимому</span><span class="i18n-en" lang="en">Skip to content</span></a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="/" aria-label="AutoDex — на главную">
+      <span class="brand__mark"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
+<rect width="32" height="32" rx="7" fill="#D9821E"/>
+<path d="M9.5 23.5 L16 8.5 L22.5 23.5" fill="none" stroke="#17191C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.3 18.6 H19.7" fill="none" stroke="#17191C" stroke-width="2.8" stroke-linecap="round"/>
+</svg></span>
+      <span class="brand__name">AutoDex</span>
+    </a>
+    <nav class="nav__links" id="menu" aria-label="Основная навигация"><a href="/#work"><span class="i18n-ru" lang="ru">Наши работы</span><span class="i18n-en" lang="en">Our work</span></a><a href="/#services"><span class="i18n-ru" lang="ru">Разработка на заказ</span><span class="i18n-en" lang="en">Custom development</span></a><a href="/#contact"><span class="i18n-ru" lang="ru">Контакты</span><span class="i18n-en" lang="en">Contact</span></a><a href="/support.html"><span class="i18n-ru" lang="ru">Поддержка</span><span class="i18n-en" lang="en">Support</span></a></nav>
+    <div class="nav__tools">
+      <div class="lang" role="group" aria-label="Язык сайта">
+        <button type="button" data-lang-btn="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Меню">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main"><div class="wrap page-top"><nav class="crumbs" aria-label="Хлебные крошки"><a href="/"><span class="i18n-ru" lang="ru">Главная</span><span class="i18n-en" lang="en">Home</span></a><span>/</span><a href="/apps.html"><span class="i18n-ru" lang="ru">Приложения</span><span class="i18n-en" lang="en">Apps</span></a><span>/</span><span><span class="i18n-ru" lang="ru">Нагрузка на ось</span><span class="i18n-en" lang="en">Axle Load</span></span></nav></div><header class="app-head"><div class="wrap app-head__in"><img class="app-head__icon" src="/assets/img/icon-cargo-load.svg" alt="" width="104" height="104"><div class="app-head__body"><h1 class="app-head__name"><span class="i18n-ru" lang="ru">Нагрузка на ось</span><span class="i18n-en" lang="en">Axle Load</span></h1><p class="lead"><span class="i18n-ru" lang="ru">Планирование загрузки полуприцепа: расстановка грузов в 3D и расчёт нагрузки на оси.</span><span class="i18n-en" lang="en">Plan semi-trailer loading with 3D cargo placement and axle-load calculations.</span></p><p class="meta-line">Android 8.0+ · <span class="i18n-ru" lang="ru">Рабочий прототип</span><span class="i18n-en" lang="en">Working prototype</span></p><div class="actions"><span class="btn store-soon" aria-disabled="true">Google Play — <span class="i18n-ru" lang="ru">скоро</span><span class="i18n-en" lang="en">coming soon</span></span><a class="link" href="/#contact"><span class="i18n-ru" lang="ru">Обсудить похожий проект</span><span class="i18n-en" lang="en">Discuss a similar project</span></a></div></div></div></header><section class="wrap cargo-demo"><img src="/assets/img/shots/cargo-load-3d.png" alt="Нагрузка на ось — полуприцеп с грузами и подсветкой осей в 3D" width="844" height="390"><p class="note"><span class="i18n-ru" lang="ru">Экран рабочего прототипа: модель транспорта, грузы и нагрузки на оси.</span><span class="i18n-en" lang="en">Working prototype: vehicle model, cargo and axle loads.</span></p></section><section class="section app-body"><div class="wrap app-cols"><div class="app-main"><h2><span class="i18n-ru" lang="ru">О проекте</span><span class="i18n-en" lang="en">About the project</span></h2><p><span class="i18n-ru" lang="ru">Android-приложение для планирования погрузки полуприцепа 13,6 м. Пользователь задаёт транспорт, размеры и массу грузов, размещает их в объёмной сцене и проверяет распределение нагрузки.</span><span class="i18n-en" lang="en">An Android app for planning the loading of a 13.6 m semi-trailer. Configure the vehicle, cargo dimensions and weight, place items in a 3D scene and review load distribution.</span></p><h2><span class="i18n-ru" lang="ru">Что умеет приложение</span><span class="i18n-en" lang="en">What the app does</span></h2><ul class="features"><li><span class="i18n-ru" lang="ru"><strong>Расстановка в 3D.</strong> Перенос и поворот грузов, просмотр схемы с разных сторон.</span><span class="i18n-en" lang="en"><strong>3D placement.</strong> Move and rotate cargo and view the layout from different angles.</span></li><li><span class="i18n-ru" lang="ru"><strong>Нагрузки на оси.</strong> Пересчёт при перемещении и цветовая индикация нагрузки.</span><span class="i18n-en" lang="en"><strong>Axle loads.</strong> Recalculation as cargo moves, with colour-coded loads.</span></li><li><span class="i18n-ru" lang="ru"><strong>Правила размещения.</strong> Учёт ограничений штабелирования, опоры и типов тары.</span><span class="i18n-en" lang="en"><strong>Placement rules.</strong> Stacking, support and packaging constraints.</span></li><li><span class="i18n-ru" lang="ru"><strong>Рейсы и отчёты.</strong> Сохранение схем, обмен через JSON и PDF загрузки.</span><span class="i18n-en" lang="en"><strong>Trips and reports.</strong> Saved layouts, JSON exchange and PDF loading reports.</span></li></ul><p class="note"><span class="i18n-ru" lang="ru">Прототип находится в разработке. Расчёт зависит от введённых параметров транспорта и груза; устранение перегруза не гарантируется.</span><span class="i18n-en" lang="en">The prototype is in development. Calculations depend on the vehicle and cargo inputs; eliminating overload is not guaranteed.</span></p></div><aside class="app-side"><h2><span class="i18n-ru" lang="ru">Проект</span><span class="i18n-en" lang="en">Project</span></h2><dl class="facts"><div><dt><span class="i18n-ru" lang="ru">Платформа</span><span class="i18n-en" lang="en">Platform</span></dt><dd>Android</dd></div><div><dt><span class="i18n-ru" lang="ru">Направление</span><span class="i18n-en" lang="en">Category</span></dt><dd><span class="i18n-ru" lang="ru">Логистика · 3D</span><span class="i18n-en" lang="en">Logistics · 3D</span></dd></div><div><dt><span class="i18n-ru" lang="ru">Статус</span><span class="i18n-en" lang="en">Status</span></dt><dd><span class="i18n-ru" lang="ru">Рабочий прототип</span><span class="i18n-en" lang="en">Working prototype</span></dd></div></dl><p class="note"><span class="i18n-ru" lang="ru">Публичной ссылки на скачивание пока нет.</span><span class="i18n-en" lang="en">A public download link is not available yet.</span></p><a class="link" href="mailto:autodex.support@gmail.com">autodex.support@gmail.com</a></aside></div></section><section class="case-enquiry wrap"><h2><span class="i18n-ru" lang="ru">Нужен инструмент для вашей работы?</span><span class="i18n-en" lang="en">Need a tool for your work?</span></h2><a class="btn" href="/#contact"><span class="i18n-ru" lang="ru">Обсудить разработку</span><span class="i18n-en" lang="en">Discuss development</span></a></section></main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="/">
+          <span class="brand__mark"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
+<rect width="32" height="32" rx="7" fill="#D9821E"/>
+<path d="M9.5 23.5 L16 8.5 L22.5 23.5" fill="none" stroke="#17191C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.3 18.6 H19.7" fill="none" stroke="#17191C" stroke-width="2.8" stroke-linecap="round"/>
+</svg></span>
+          <span class="brand__name">AutoDex</span>
+        </a>
+        <p class="footer__tag"><span class="i18n-ru" lang="ru">Разработка мобильных приложений на заказ. Собственные проекты и решения для ваших задач.</span><span class="i18n-en" lang="en">Custom mobile app development. Our own projects and solutions built around your needs.</span></p>
+        <a class="footer__mail" href="mailto:autodex.support@gmail.com">autodex.support@gmail.com</a>
+        <p><a class="link footer-telegram" href="https://t.me/Autodex19" target="_blank" rel="noopener">Telegram · @Autodex19</a></p>
+      </div>
+      <div class="footer__col">
+        <h3><span class="i18n-ru" lang="ru">Приложения</span><span class="i18n-en" lang="en">Apps</span></h3>
+        <ul><li><a href="/apps/honda-fit.html">Honda Fit</a></li><li><a href="/apps/spravka-v45.html">Справка ВУ-45</a></li><li><a href="/apps/mazda-3.html">Mazda 3</a></li><li><a href="/apps/toyota-voltz.html">Toyota Voltz Matrix Vibe</a></li><li><a href="/apps/cargo-load.html"><span class="i18n-ru" lang="ru">Нагрузка на ось</span><span class="i18n-en" lang="en">Axle Load</span></a></li><li><a href="/apps/roblox-project.html">Roblox Project</a></li></ul>
+      </div>
+      <div class="footer__col">
+        <h3><span class="i18n-ru" lang="ru">Документы</span><span class="i18n-en" lang="en">Documents</span></h3>
+        <ul>
+          <li><a href="/privacy.html"><span class="i18n-ru" lang="ru">Политика конфиденциальности</span><span class="i18n-en" lang="en">Privacy policy</span></a></li>
+          <li><a href="/terms.html"><span class="i18n-ru" lang="ru">Условия использования</span><span class="i18n-en" lang="en">Terms of use</span></a></li>
+          <li><a href="/support.html"><span class="i18n-ru" lang="ru">Поддержка и FAQ</span><span class="i18n-en" lang="en">Support & FAQ</span></a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3><span class="i18n-ru" lang="ru">Студия</span><span class="i18n-en" lang="en">Studio</span></h3>
+        <ul>
+          <li><a href="/apps.html"><span class="i18n-ru" lang="ru">Каталог</span><span class="i18n-en" lang="en">Catalogue</span></a></li>
+          <li><a href="/#contact"><span class="i18n-ru" lang="ru">Заказать приложение</span><span class="i18n-en" lang="en">Discuss a project</span></a></li>
+          <li><a href="/#services"><span class="i18n-ru" lang="ru">Разработка на заказ</span><span class="i18n-en" lang="en">Custom development</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span data-year>2026</span> AutoDex. <span class="i18n-ru" lang="ru">Honda, Mazda, Toyota и Roblox — товарные знаки соответствующих правообладателей. AutoDex не связан с автопроизводителями и платформой Roblox.</span><span class="i18n-en" lang="en">Honda, Mazda, Toyota and Roblox are trademarks of their respective owners. AutoDex is not affiliated with the car manufacturers or the Roblox platform.</span></p>
+      <p><a href="/privacy.html"><span class="i18n-ru" lang="ru">Конфиденциальность</span><span class="i18n-en" lang="en">Privacy</span></a> · <a href="mailto:autodex.support@gmail.com">autodex.support@gmail.com</a></p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+
+</body>
+</html>
