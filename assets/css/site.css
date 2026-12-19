@@ -902,6 +902,7 @@ a.row:hover .row__name { text-decoration: underline; text-underline-offset: 5px;
 .doc strong { color: var(--ink); font-weight: 600; }
 
 .doc code {
+  overflow-wrap: anywhere;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9em;
   background: var(--paper-2);
