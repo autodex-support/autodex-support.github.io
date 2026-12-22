@@ -4,8 +4,8 @@
   "description": "Независимая студия мобильных приложений: сервисные книжки, справочники и расчёты для Android.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f2ede3",
-  "theme_color": "#f2ede3",
+  "background_color": "#d6eeeb",
+  "theme_color": "#00575b",
   "lang": "ru",
   "icons": [
     {

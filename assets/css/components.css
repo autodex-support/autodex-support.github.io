@@ -1,0 +1,82 @@
+/* One shared bevel and interaction for every actionable raised control. */
+:root {
+  --control-face:linear-gradient(180deg,#486e6a 0%,#133c3e 15%,#082b30 43%,#001f28 52%,#12454a 92%,#367d7c 100%);
+  --control-hover:linear-gradient(180deg,#5b8b81,#174e4c 30%,#042e36 55%,#26615f);
+  --control-edge:#9ed5cf;
+  --control-shadow:inset 0 2px 2px #f0fff2,inset 2px 0 2px #b4e4d7,inset -2px -3px 4px #001c29,0 2px 0 #123a46,0 4px 0 #7daaa5,0 7px 0 #00333e,0 10px 0 #185c64,0 17px 13px -4px #00e9cd88;
+}
+body :is(.nav__links a,.lang button,.nav .menu-btn,.btn,.showcase-controls button,.showcase-enlarge,.portfolio-copy .link:not(.project-video-link),.studio-contact .contact-email,.studio-contact .copy-btn,.studio-contact .contact-telegram,.contact-details>.link:last-child,.as-launcher,.as-button,.as-choice,.as-secondary) {
+  background:var(--control-face);border:2px solid var(--control-edge);border-radius:24px;color:#f2fff9;
+  box-shadow:var(--control-shadow);text-shadow:0 2px 2px #001823;text-decoration:none;
+  font-weight:650;opacity:1;cursor:pointer;isolation:isolate;
+  transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
+}
+.lang button,.showcase-controls button,.showcase-enlarge,.as-choice,.as-secondary,.nav .menu-btn {position:relative}
+body :is(.nav__links a,.lang button,.nav .menu-btn,.btn,.showcase-controls button,.showcase-enlarge,.portfolio-copy .link:not(.project-video-link),.studio-contact .contact-email,.studio-contact .copy-btn,.studio-contact .contact-telegram,.contact-details>.link:last-child,.as-launcher,.as-button,.as-choice,.as-secondary)::before {
+  content:"";position:absolute;inset:4px 5px 5px;border-radius:inherit;
+  border-top:1px solid #d5fff0;border-left:1px solid #93c9c0;border-right:1px solid #487578;border-bottom:1px solid #244c56;pointer-events:none;
+}
+body :is(.nav__links a,.lang button,.nav .menu-btn,.btn,.showcase-controls button,.showcase-enlarge,.portfolio-copy .link:not(.project-video-link),.studio-contact .contact-email,.studio-contact .copy-btn,.studio-contact .contact-telegram,.contact-details>.link:last-child,.as-launcher,.as-button,.as-choice,.as-secondary):not(:disabled):not([aria-disabled=true]):hover {
+  background:var(--control-hover);transform:translateY(-3px);filter:brightness(1.06);
+}
+body :is(.nav__links a,.lang button,.nav .menu-btn,.btn,.showcase-controls button,.showcase-enlarge,.portfolio-copy .link:not(.project-video-link),.studio-contact .contact-email,.studio-contact .copy-btn,.studio-contact .contact-telegram,.contact-details>.link:last-child,.as-launcher,.as-button,.as-choice,.as-secondary):not(:disabled):not([aria-disabled=true]):active {
+  transform:translateY(3px);filter:brightness(.97);
+}
+body :is(.btn,.as-launcher,.as-button)::after {display:none}
+body :is(.nav .lang button[aria-pressed=true],.portfolio-copy .btn.store-play,.app-head .btn.store-play) {
+  border-color:#c5d5c7;
+  box-shadow:inset 0 2px 2px #f3fff0,inset 2px 0 2px #a5bcb1,inset 0 -3px 3px #00131e,0 3px 0 #0f2c32,0 6px 0 #5f6d5f,0 9px 0 #403925,0 15px 11px -3px #ffa00ccc,0 20px 19px -5px #ff9407a6;
+}
+body .lang button {min-width:42px;min-height:42px;padding:7px 10px;font-size:12px}
+body .lang {gap:10px}
+body .showcase-controls button {min-height:44px;padding:10px 24px}
+body .showcase-controls .showcase-arrow {width:46px;padding:8px;font-size:20px}
+body .showcase-enlarge {padding:9px 18px;font-size:12px;margin:12px auto 20px}
+body .as-choice {border-radius:20px}
+body .as-launcher {position:fixed;right:24px;bottom:24px}
+body :is(.btn[aria-disabled=true],.showcase-controls button:disabled,.as-button:disabled,.as-secondary:disabled):is([aria-disabled=true],:disabled) {
+  background:linear-gradient(#c9ded4,#9fbfb3);color:#3e6057;text-shadow:none;box-shadow:inset 0 2px 3px #fff8,0 3px 0 #789a8d;
+  border-color:#e0eee4;opacity:.65;cursor:default;transform:none;filter:none;
+}
+/* Services use the same solid card shell; they are informational, without neon. */
+.studio-services .service-grid article {
+  background:var(--panel);border:2px solid #c5f3e8;border-radius:34px;padding:30px;
+  box-shadow:inset 0 3px 3px #e6fff7,inset 4px 0 4px #72c1b6,inset -4px -6px 6px #00242f,0 3px 0 #4caaa4,0 8px 0 #086371,0 14px 0 #003746,0 18px 0 #216a70,0 24px 12px #00343d50;
+  transition:transform .2s ease;
+}
+.studio-services .service-grid article:hover {transform:translateY(-4px)}
+.studio-services .service-grid h3 {color:#f0fff7;text-shadow:0 2px 2px #002631}
+.studio-services .service-grid p {color:#c7e6df}
+.studio-services .service-symbol {background:var(--control-face);color:#e0fff2;border:2px solid #9ed5cf;box-shadow:inset 0 2px 2px #f0fff2,0 4px 0 #00313e,0 7px 0 #27646c}
+/* The complete rendered device is the artwork. No CSS frame, strip or cropping. */
+body .portfolio-grid>article {grid-template-columns:130px minmax(0,1fr);gap:18px;padding:28px 22px 34px}
+body .portfolio-grid .portfolio-phone {
+  width:145px;max-width:none;align-self:start;margin:5px 0 0 -10px;padding:0;border:0;border-radius:0;
+  appearance:none;background:transparent;box-shadow:none;transform:none;line-height:0;cursor:zoom-in;
+}
+body .portfolio-grid .portfolio-phone::before,body .portfolio-grid .portfolio-phone::after {display:none}
+body .portfolio-grid .portfolio-phone img {
+  display:block;width:100%;height:auto;max-height:none;aspect-ratio:7/10;object-fit:contain;overflow:visible;
+  margin:0;padding:0;border:0;border-radius:0;background:transparent;transform:none;
+  filter:drop-shadow(5px 10px 7px #001a2a80);transition:transform .2s ease;
+}
+body .portfolio-grid .portfolio-phone:hover img {transform:translateY(-4px)}
+@media(max-width:1200px) {
+  body .portfolio-grid>article {grid-template-columns:113px minmax(0,1fr);gap:16px;padding-inline:20px}
+  body .portfolio-grid .portfolio-phone {width:132px;margin-left:-12px}
+}
+@media(max-width:560px) {
+  body .lang {gap:6px}
+  body .lang button {min-width:32px;min-height:36px;padding:6px;font-size:11px}
+  body .portfolio-grid>article {grid-template-columns:118px minmax(0,1fr);gap:14px;padding-inline:20px}
+  body .portfolio-grid .portfolio-phone {width:138px;margin-left:-13px}
+  body .as-launcher {right:14px;bottom:max(14px,env(safe-area-inset-bottom))}
+}
+@media(max-width:360px) {
+  body .portfolio-grid>article {grid-template-columns:92px minmax(0,1fr);gap:12px;padding-inline:17px}
+  body .portfolio-grid .portfolio-phone {width:112px;margin-left:-13px}
+  body .lang button {min-width:29px;padding-inline:4px}
+}
+@media(prefers-reduced-motion:reduce) {
+  body :is(.nav__links a,.lang button,.btn,.showcase-controls button,.showcase-enlarge,.studio-contact .contact-email,.studio-contact .copy-btn,.studio-contact .contact-telegram,.as-launcher,.as-button,.as-choice,.as-secondary),.studio-services .service-grid article,body .portfolio-grid .portfolio-phone img {transition:none}
+}

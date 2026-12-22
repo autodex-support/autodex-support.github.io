@@ -1,10 +1,5 @@
 (function () {
   "use strict";
-  var scene = document.querySelector("[data-assembly]");
-  if (!scene) return;
-  var toggle = scene.querySelector("[data-motion-toggle]");
-  var replay = scene.querySelector("[data-motion-replay]");
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   var enquiry = document.querySelector("[data-project-email]");
   function updateEnquiry() {
     if (!enquiry) return;
@@ -16,32 +11,153 @@
     enquiry.href = "mailto:autodex.support@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
   updateEnquiry();
-  document.querySelectorAll("[data-lang-btn]").forEach(function (button) {
-    button.addEventListener("click", updateEnquiry);
-  });
-  function setPaused(paused) {
-    scene.classList.toggle("is-paused", paused);
+  var scene = document.querySelector("[data-showcase]");
+  if (!scene) return;
+  var turntable = scene.querySelector("[data-turntable]");
+  var viewport = scene.querySelector("[data-showcase-viewport]");
+  var toggle = scene.querySelector("[data-motion-toggle]");
+  var choices = Array.from(scene.querySelectorAll("[data-showcase-select]"));
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var angle = 0;
+  var paused = reduced.matches;
+  var inView = true;
+  var frame = 0;
+  var lastTime = null;
+  var transition = null;
+  var active = -1;
+  var step = 360 / choices.length;
+  function indexAtAngle() {
+    return ((Math.round(-angle / step) % choices.length) + choices.length) % choices.length;
+  }
+  function paint(force) {
+    turntable.style.setProperty("--rotation", angle + "deg");
+    var index = indexAtAngle();
+    if (index === active && !force) return;
+    active = index;
+    scene.dataset.activeIndex = String(index);
+    choices.forEach(function (choice, i) { choice.setAttribute("aria-pressed", String(i === index)); });
+    var choice = choices[index];
+    scene.querySelector("[data-showcase-name]").textContent = choice.dataset[document.documentElement.lang === "en" ? "nameEn" : "nameRu"];
+    scene.querySelector("[data-showcase-link]").href = choice.dataset.href;
+
+  }
+  function updateToggle() {
     toggle.setAttribute("aria-pressed", String(paused));
-    toggle.querySelector(".i18n-ru").textContent = paused ? "Продолжить" : "Пауза";
-    toggle.querySelector(".i18n-en").textContent = paused ? "Resume" : "Pause";
+    toggle.disabled = reduced.matches;
+    toggle.querySelector(".i18n-ru").textContent = reduced.matches ? "Без анимации" : paused ? "Продолжить" : "Пауза";
+    toggle.querySelector(".i18n-en").textContent = reduced.matches ? "Motion off" : paused ? "Resume" : "Pause";
+  }
+  function canRun() { return !document.hidden && inView && !reduced.matches && (!paused || transition); }
+  function schedule() {
+    if (canRun()) {
+      if (!frame) frame = requestAnimationFrame(tick);
+      scene.dataset.running = "true";
+    } else {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      lastTime = null;
+      scene.dataset.running = "false";
+    }
+  }
+  function tick(now) {
+    frame = 0;
+    if (!canRun()) { schedule(); return; }
+    var elapsed = lastTime === null ? 0 : Math.min(now - lastTime, 100);
+    lastTime = now;
+    if (transition) {
+      transition.elapsed += elapsed;
+      var progress = Math.min(1, transition.elapsed / 650);
+      angle = transition.from + (transition.to - transition.from) * (1 - Math.pow(1 - progress, 3));
+      if (progress === 1) transition = null;
+    } else {
+      angle -= elapsed * 0.006; // A full, quiet revolution in one minute.
+    }
+    paint(false);
+    schedule();
+  }
+  function select(index) {
+    paused = true;
+    var currentStep = Math.round(-angle / step);
+    var currentIndex = ((currentStep % choices.length) + choices.length) % choices.length;
+    var delta = index - currentIndex;
+    if (delta > choices.length / 2) delta -= choices.length;
+    if (delta < -choices.length / 2) delta += choices.length;
+    var target = -(currentStep + delta) * step;
+    transition = reduced.matches ? null : { from: angle, to: target, elapsed: 0 };
+    if (reduced.matches) angle = target;
+    updateToggle();
+    paint(false);
+    schedule();
   }
   toggle.addEventListener("click", function () {
-    setPaused(!scene.classList.contains("is-paused"));
-  });
-  replay.addEventListener("click", function () {
     if (reduced.matches) return;
-    setPaused(false);
-    // Reset only the decorative scene; keep the controls and keyboard focus.
-    scene.classList.add("is-static");
-    void scene.offsetWidth;
-    scene.classList.remove("is-static");
+    paused = !paused;
+    if (!paused) transition = null;
+    updateToggle();
+    schedule();
   });
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) setPaused(true);
+  choices.forEach(function (choice, index) { choice.addEventListener("click", function () { select(index); }); });
+  scene.querySelector("[data-showcase-prev]").addEventListener("click", function () { select((indexAtAngle() + choices.length - 1) % choices.length); });
+  scene.querySelector("[data-showcase-next]").addEventListener("click", function () { select((indexAtAngle() + 1) % choices.length); });
+  document.querySelectorAll("[data-lang-btn]").forEach(function (button) {
+    button.addEventListener("click", function () { updateEnquiry(); paint(true); });
   });
-  if (reduced.matches) scene.classList.add("is-static");
-  reduced.addEventListener("change", function (event) {
-    scene.classList.toggle("is-static", event.matches);
-    if (event.matches) setPaused(true);
+  document.addEventListener("visibilitychange", schedule);
+  reduced.addEventListener("change", function () {
+    if (reduced.matches) {
+      paused = true;
+      if (transition) angle = transition.to;
+      transition = null;
+      paint(false);
+    }
+    updateToggle();
+    schedule();
   });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+      schedule();
+    }, { threshold: 0.05 }).observe(scene);
+  }
+  function resize() {
+    var scale = Math.min(1, viewport.clientWidth / 700);
+    scene.style.setProperty("--stage-scale", String(scale));
+    viewport.style.height = (530 * scale + 20) + "px";
+  }
+  var viewer = document.getElementById("screen-viewer");
+  var wasPausedBeforeViewer = false;
+  if (viewer) {
+    function openScreen(source, name) {
+      wasPausedBeforeViewer = paused;
+      paused = true;
+      transition = null;
+      updateToggle();
+      schedule();
+      viewer.querySelector("[data-fullscreen-image]").src = source;
+      viewer.querySelector("[data-fullscreen-image]").alt = name;
+      viewer.querySelector("#screen-viewer-title").textContent = name;
+      viewer.querySelector("[data-screen-original]").href = source;
+      viewer.showModal();
+    }
+    document.querySelectorAll("[data-screen-open]").forEach(function (item) {
+      item.addEventListener("click", function () { openScreen(item.dataset.screenOpen, item.dataset.screenName); });
+    });
+    scene.querySelector("[data-showcase-enlarge]").addEventListener("click", function () {
+      var source = scene.querySelectorAll(".phone-front")[indexAtAngle()];
+      openScreen(source.dataset.screenOpen, choices[indexAtAngle()].dataset[document.documentElement.lang === "en" ? "nameEn" : "nameRu"]);
+    });
+    viewer.querySelector("[data-screen-close]").addEventListener("click", function () { viewer.close(); });
+    viewer.addEventListener("click", function (event) { if (event.target === viewer) viewer.close(); });
+    viewer.addEventListener("close", function () {
+      paused = wasPausedBeforeViewer || reduced.matches;
+      updateToggle();
+      schedule();
+    });
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(viewport);
+  else window.addEventListener("resize", resize);
+  resize();
+  updateToggle();
+  paint(true);
+  schedule();
 })();
