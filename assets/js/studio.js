@@ -18,11 +18,15 @@
   var toggle = scene.querySelector("[data-motion-toggle]");
   var choices = Array.from(scene.querySelectorAll("[data-showcase-select]"));
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var mobile = window.matchMedia("(max-width: 900px), (pointer: coarse)");
   var angle = 0;
   var paused = reduced.matches;
   var inView = true;
   var frame = 0;
   var lastTime = null;
+  var scrolling = false;
+  var scrollTimer = 0;
+  var paintedAt = 0;
   var transition = null;
   var active = -1;
   var step = 360 / choices.length;
@@ -30,7 +34,8 @@
     return ((Math.round(-angle / step) % choices.length) + choices.length) % choices.length;
   }
   function paint(force) {
-    turntable.style.setProperty("--rotation", angle + "deg");
+    // Animate only the container; an inherited custom property restyles every 3D face.
+    turntable.style.transform = "rotateY(" + angle + "deg)";
     var index = indexAtAngle();
     if (index === active && !force) return;
     active = index;
@@ -47,7 +52,7 @@
     toggle.querySelector(".i18n-ru").textContent = reduced.matches ? "Без анимации" : paused ? "Продолжить" : "Пауза";
     toggle.querySelector(".i18n-en").textContent = reduced.matches ? "Motion off" : paused ? "Resume" : "Pause";
   }
-  function canRun() { return !document.hidden && inView && !reduced.matches && (!paused || transition); }
+  function canRun() { return !document.hidden && inView && !scrolling && !reduced.matches && (!paused || transition); }
   function schedule() {
     if (canRun()) {
       if (!frame) frame = requestAnimationFrame(tick);
@@ -56,12 +61,15 @@
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
       lastTime = null;
+      paintedAt = 0;
       scene.dataset.running = "false";
     }
   }
   function tick(now) {
     frame = 0;
     if (!canRun()) { schedule(); return; }
+    if (mobile.matches && paintedAt && now - paintedAt < 32) { schedule(); return; }
+    paintedAt = now;
     var elapsed = lastTime === null ? 0 : Math.min(now - lastTime, 100);
     lastTime = now;
     if (transition) {
@@ -103,6 +111,14 @@
     button.addEventListener("click", function () { updateEnquiry(); paint(true); });
   });
   document.addEventListener("visibilitychange", schedule);
+  // Give touch scrolling priority, then resume without changing the user's pause setting.
+  window.addEventListener("scroll", function () {
+    if (!mobile.matches || !inView) return;
+    scrolling = true;
+    clearTimeout(scrollTimer);
+    schedule();
+    scrollTimer = setTimeout(function () { scrolling = false; schedule(); }, 180);
+  }, { passive: true });
   reduced.addEventListener("change", function () {
     if (reduced.matches) {
       paused = true;
@@ -117,12 +133,16 @@
     new IntersectionObserver(function (entries) {
       inView = entries[0].isIntersecting;
       schedule();
-    }, { threshold: 0.05 }).observe(scene);
+    }, { threshold: 0.05 }).observe(viewport);
   }
+  var lastWidth = -1;
   function resize() {
-    var scale = Math.min(1, viewport.clientWidth / 700);
+    var width = viewport.clientWidth;
+    if (width === lastWidth) return;
+    lastWidth = width;
+    var scale = Math.min(1, width / 700);
     scene.style.setProperty("--stage-scale", String(scale));
-    viewport.style.height = (530 * scale + 20) + "px";
+    viewport.style.height = (570 * scale + 52) + "px";
   }
   var viewer = document.getElementById("screen-viewer");
   var wasPausedBeforeViewer = false;

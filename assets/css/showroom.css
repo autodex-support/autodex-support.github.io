@@ -226,3 +226,27 @@ body,.studio-home{background:radial-gradient(ellipse at 75% 4%,#eafff8 0,transpa
 .as-launcher{position:fixed;right:24px;bottom:24px;z-index:95}
 .as-dialog .as-head h2{font-size:18px;line-height:1.2;letter-spacing:0}
 @media(max-width:560px){.as-launcher{right:14px;bottom:max(14px,env(safe-area-inset-bottom))}}
+/* Keep the 3D scene inside its own paint surface on mobile GPU compositors. */
+:root {color-scheme:only light}
+body {background-attachment:scroll}
+.showcase-viewport {overflow:hidden;contain:layout paint}
+.showcase-stage {top:26px}
+.platform-aura {display:none}
+.showcase-turntable {transform:rotateY(0deg)}
+.showcase[data-running=false] .showcase-turntable {will-change:auto}
+/* Continuous side faces replace the removed interior shell slices. */
+.phone-edge {display:block;width:26px;height:calc(100% - 44px);top:22px}
+.phone-edge--left {left:-13px}
+.phone-edge--right {right:-13px}
+.phone-edge-horizontal {display:block;left:22px;width:calc(100% - 44px);height:26px}
+.phone-edge--top {top:-13px}
+.phone-edge--bottom {bottom:-13px}
+/* The radial gradients already provide a soft falloff; extra blur requires offscreen textures. */
+.platform-aura,.showcase-ground {filter:none}
+@media (max-width:900px),(pointer:coarse) {
+  body,.studio-home {background:#d3f5ec}
+  .intro-shell,.studio-intro::after,.portfolio-grid>article::after,.studio-contact .contact-grid::after {filter:none}
+  .screen-viewer::backdrop {backdrop-filter:none}
+  body .portfolio-grid .portfolio-phone img {filter:none}
+  .nav .menu-btn span,.nav .menu-btn span::before,.nav .menu-btn span::after {background:#f2fff9;height:2px;z-index:1}
+}
