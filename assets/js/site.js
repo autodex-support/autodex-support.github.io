@@ -64,6 +64,17 @@
     });
   }
 
+  function updateCurrentSection() {
+    doc.querySelectorAll('.nav__links a').forEach(function (link) {
+      var target = new URL(link.href, location.href);
+      if (!target.hash) return;
+      if (target.pathname === location.pathname && target.hash === location.hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('hashchange', updateCurrentSection);
+  updateCurrentSection();
+
   /* ---------- шапка на тёмных секциях ---------- */
 
   var darkSections = doc.querySelectorAll("[data-dark]");

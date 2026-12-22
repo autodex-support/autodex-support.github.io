@@ -8,17 +8,14 @@ const button=(text,action,cls='as-button')=>{const b=el('button',cls,text);b.typ
 const answers={}; let step=0,editing=false,sending=false,receipt='',notice='',returnFocus=null;
 let token='',widget=null,challengePromise=null,generation=0;
 const configured=Boolean(config.endpoint&&config.turnstileSiteKey&&/^https:\/\//.test(config.endpoint));
-const launcher=button('',open,'as-launcher');launcher.setAttribute('aria-haspopup','dialog');launcher.setAttribute('aria-controls','autodex-assistant');
 const dialog=el('dialog','as-dialog');dialog.id='autodex-assistant';dialog.setAttribute('aria-labelledby','as-title');
 const head=el('header','as-head');const logo=el('img');logo.src='/assets/img/autodex-studio-logo.png';logo.alt='';logo.width=40;logo.height=40;
 const heading=el('div');const title=el('h2','', 'AutoDex');title.id='as-title';const subtitle=el('p');heading.append(title,subtitle);
 const close=button('×',()=>dialog.close(),'as-close');head.append(logo,heading,close);
-const body=el('div','as-body');dialog.append(head,body);document.body.append(launcher,dialog);
-const hint=el('div','as-hint');const invite=button('',open,'as-invite');const dismiss=button('×',()=>hint.remove(),'as-dismiss');hint.append(invite,dismiss);
-const hintTimer=setTimeout(()=>{if(!dialog.open)document.body.append(hint);},9000);
+const body=el('div','as-body');dialog.append(head,body);document.body.append(dialog);
 
-function labels(){launcher.textContent=t('Обсудить приложение','Plan your app');launcher.setAttribute('aria-label',t('Открыть помощника AutoDex','Open AutoDex assistant'));subtitle.textContent=t('Автосекретарь · заявка разработчику','Assistant · project enquiry');close.setAttribute('aria-label',t('Закрыть помощника','Close assistant'));dismiss.setAttribute('aria-label',t('Скрыть подсказку','Dismiss suggestion'));invite.textContent=t('Нужно приложение? Помогу описать идею.','Need an app? Let’s outline your idea.');}
-function open(){clearTimeout(hintTimer);hint.remove();if(dialog.open)return;returnFocus=document.activeElement;dialog.showModal();document.body.classList.add('as-open');render();}
+function labels(){subtitle.textContent=t('Автосекретарь · заявка разработчику','Assistant · project enquiry');close.setAttribute('aria-label',t('Закрыть помощника','Close assistant'));}
+function open(){if(dialog.open)return;returnFocus=document.activeElement;dialog.showModal();document.body.classList.add('as-open');render();}
 dialog.addEventListener('close',()=>{document.body.classList.remove('as-open');clearChallenge();if(returnFocus?.isConnected)returnFocus.focus();});
 dialog.addEventListener('cancel',e=>{if(sending)e.preventDefault();});
 dialog.addEventListener('click',e=>{if(e.target===dialog&&!sending){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
@@ -99,3 +96,10 @@ async function loadChallenge(container,send){
 }
 new MutationObserver(()=>{labels();if(dialog.open&&!sending)render();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 labels();
+
+// The inline CTA keeps its contact anchor as a no-JavaScript fallback.
+document.querySelectorAll('[data-assistant-open]').forEach(opener=>{
+  opener.setAttribute('aria-haspopup','dialog');
+  opener.setAttribute('aria-controls',dialog.id);
+  opener.addEventListener('click',event=>{event.preventDefault();open();});
+});

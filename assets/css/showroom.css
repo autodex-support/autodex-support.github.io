@@ -250,3 +250,16 @@ body {background-attachment:scroll}
   body .portfolio-grid .portfolio-phone img {filter:none}
   .nav .menu-btn span,.nav .menu-btn span::before,.nav .menu-btn span::after {background:#f2fff9;height:2px;z-index:1}
 }
+/* An opaque, closed rim joins the rounded front and rear at every edge. */
+.phone-rim {
+  position:absolute;display:block;
+  width:var(--rim-length);height:26px;
+  left:calc(var(--rim-x) - var(--rim-length)/2);top:calc(var(--rim-y) - 13px);
+  transform:rotateZ(var(--rim-angle)) rotateX(90deg);
+  transform-origin:center;backface-visibility:visible;
+  background:linear-gradient(180deg,#b8d5d3 0%,#517b85 15%,#345964 42%,#7299a0 76%,#d4e5e0 100%);
+}
+.phone-rim--bottom::after {
+  content:"";position:absolute;left:calc(50% - 13px);top:9px;width:26px;height:8px;
+  border:1px solid #799ba1;border-radius:4px;background:#08252f;
+}

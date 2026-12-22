@@ -1,29 +1,30 @@
 /* One shared bevel and interaction for every actionable raised control. */
 :root {
   --control-face:linear-gradient(180deg,#486e6a 0%,#133c3e 15%,#082b30 43%,#001f28 52%,#12454a 92%,#367d7c 100%);
-  --control-hover:linear-gradient(180deg,#5b8b81,#174e4c 30%,#042e36 55%,#26615f);
+  --control-hover:linear-gradient(180deg,#b08350 0%,#674a32 17%,#44382c 45%,#2c3030 55%,#60513a 92%,#be925b 100%);
+  --control-warm-shadow:inset 0 2px 2px #fff0d4,inset 2px 0 2px #eac798,inset -2px -3px 4px #302a23,0 2px 0 #493b2c,0 4px 0 #b78a54,0 7px 0 #503924,0 10px 0 #8e6034,0 16px 12px -5px #ff9a42a6;
   --control-edge:#9ed5cf;
   --control-shadow:inset 0 2px 2px #f0fff2,inset 2px 0 2px #b4e4d7,inset -2px -3px 4px #001c29,0 2px 0 #123a46,0 4px 0 #7daaa5,0 7px 0 #00333e,0 10px 0 #185c64,0 17px 13px -4px #00e9cd88;
 }
-body :is(.nav__links a,.lang button,.nav .menu-btn,.btn,.showcase-controls button,.showcase-enlarge,.portfolio-copy .link:not(.project-video-link),.studio-contact .contact-email,.studio-contact .copy-btn,.studio-contact .contact-telegram,.contact-details>.link:last-child,.as-launcher,.as-button,.as-choice,.as-secondary) {
+body :is(.nav__links a,.lang button,.nav .menu-btn,.btn,.portfolio-copy .link:not(.project-video-link),.studio-contact .contact-email,.studio-contact .copy-btn,.studio-contact .contact-telegram,.contact-details>.link:last-child,.as-button,.as-choice,.as-secondary) {
   background:var(--control-face);border:2px solid var(--control-edge);border-radius:24px;color:#f2fff9;
   box-shadow:var(--control-shadow);text-shadow:0 2px 2px #001823;text-decoration:none;
   font-weight:650;opacity:1;cursor:pointer;isolation:isolate;
   transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
 }
-.lang button,.showcase-controls button,.showcase-enlarge,.as-choice,.as-secondary,.nav .menu-btn {position:relative}
-body :is(.nav__links a,.lang button,.nav .menu-btn,.btn,.showcase-controls button,.showcase-enlarge,.portfolio-copy .link:not(.project-video-link),.studio-contact .contact-email,.studio-contact .copy-btn,.studio-contact .contact-telegram,.contact-details>.link:last-child,.as-launcher,.as-button,.as-choice,.as-secondary)::before {
+.lang button,.as-choice,.as-secondary,.nav .menu-btn {position:relative}
+body :is(.nav__links a,.lang button,.nav .menu-btn,.btn,.portfolio-copy .link:not(.project-video-link),.studio-contact .contact-email,.studio-contact .copy-btn,.studio-contact .contact-telegram,.contact-details>.link:last-child,.as-button,.as-choice,.as-secondary)::before {
   content:"";position:absolute;inset:4px 5px 5px;border-radius:inherit;
   border-top:1px solid #d5fff0;border-left:1px solid #93c9c0;border-right:1px solid #487578;border-bottom:1px solid #244c56;pointer-events:none;
 }
-body :is(.nav__links a,.lang button,.nav .menu-btn,.btn,.showcase-controls button,.showcase-enlarge,.portfolio-copy .link:not(.project-video-link),.studio-contact .contact-email,.studio-contact .copy-btn,.studio-contact .contact-telegram,.contact-details>.link:last-child,.as-launcher,.as-button,.as-choice,.as-secondary):not(:disabled):not([aria-disabled=true]):hover {
-  background:var(--control-hover);transform:translateY(-3px);filter:brightness(1.06);
+body :is(.nav__links a,.lang button,.nav .menu-btn,.btn,.portfolio-copy .link:not(.project-video-link),.studio-contact .contact-email,.studio-contact .copy-btn,.studio-contact .contact-telegram,.contact-details>.link:last-child,.as-button,.as-choice,.as-secondary):not(:disabled):not([aria-disabled=true]):hover {
+  background:var(--control-hover);border-color:#ffd09b;box-shadow:var(--control-warm-shadow);transform:translateY(-3px);filter:none;
 }
-body :is(.nav__links a,.lang button,.nav .menu-btn,.btn,.showcase-controls button,.showcase-enlarge,.portfolio-copy .link:not(.project-video-link),.studio-contact .contact-email,.studio-contact .copy-btn,.studio-contact .contact-telegram,.contact-details>.link:last-child,.as-launcher,.as-button,.as-choice,.as-secondary):not(:disabled):not([aria-disabled=true]):active {
-  transform:translateY(3px);filter:brightness(.97);
+body :is(.nav__links a,.lang button,.nav .menu-btn,.btn,.portfolio-copy .link:not(.project-video-link),.studio-contact .contact-email,.studio-contact .copy-btn,.studio-contact .contact-telegram,.contact-details>.link:last-child,.as-button,.as-choice,.as-secondary):not(:disabled):not([aria-disabled=true]):active {
+  background:var(--control-hover);border-color:#ffd09b;box-shadow:var(--control-warm-shadow);transform:translateY(3px);filter:brightness(.97);
 }
-body :is(.btn,.as-launcher,.as-button)::after {display:none}
-body :is(.nav .lang button[aria-pressed=true],.portfolio-copy .btn.store-play,.app-head .btn.store-play) {
+body :is(.btn,.as-button)::after {display:none}
+body :is(.portfolio-copy .btn.store-play,.app-head .btn.store-play) {
   border-color:#c5d5c7;
   box-shadow:inset 0 2px 2px #f3fff0,inset 2px 0 2px #a5bcb1,inset 0 -3px 3px #00131e,0 3px 0 #0f2c32,0 6px 0 #5f6d5f,0 9px 0 #403925,0 15px 11px -3px #ffa00ccc,0 20px 19px -5px #ff9407a6;
 }
@@ -78,5 +79,33 @@ body .portfolio-grid .portfolio-phone:hover img {transform:translateY(-4px)}
   body .lang button {min-width:29px;padding-inline:4px}
 }
 @media(prefers-reduced-motion:reduce) {
-  body :is(.nav__links a,.lang button,.btn,.showcase-controls button,.showcase-enlarge,.studio-contact .contact-email,.studio-contact .copy-btn,.studio-contact .contact-telegram,.as-launcher,.as-button,.as-choice,.as-secondary),.studio-services .service-grid article,body .portfolio-grid .portfolio-phone img {transition:none}
+  body :is(.nav__links a,.lang button,.btn,.studio-contact .contact-email,.studio-contact .copy-btn,.studio-contact .contact-telegram,.as-button,.as-choice,.as-secondary),.studio-services .service-grid article,body .portfolio-grid .portfolio-phone img {transition:none}
+}
+
+/* Use the portfolio plate itself across the hero, services and contact sections. */
+body :is(.studio-intro,.portfolio-grid>article,.studio-services .service-grid article,.studio-contact .contact-grid,.studio-contact .contact-details) {
+  position:relative;isolation:isolate;border:2px solid #d5fff3;border-radius:38px;
+  background:linear-gradient(145deg,#8fe1d4 0,#278a8a 1.8%,#00575f 7%,#003e48 74%,#0d696e 96%,#3aa6a1 100%);
+  box-shadow:inset 0 3px 3px #e6fff7,inset 4px 0 4px #72c1b6,inset -4px -6px 6px #00242f,0 3px 0 #4caaa4,0 8px 0 #086371,0 14px 0 #003746,0 18px 0 #216a70,0 24px 12px #00343d70,0 32px 22px #00424a44;
+}
+body .studio-intro {padding:40px 38px 46px;min-height:0}
+body :is(.studio-intro,.studio-contact .contact-grid)::after {
+  content:"";position:absolute;left:8%;right:8%;bottom:-27px;height:26px;border-radius:50%;
+  background:radial-gradient(ellipse,#22ffe1a0,transparent 72%);box-shadow:none;filter:none;z-index:-1;pointer-events:none;
+}
+body .studio-hero__grid {padding-bottom:12px}
+body .studio-work {padding-top:22px}
+body .studio-contact .contact-details {padding:28px}
+body :is(.lang button[aria-pressed=true],.nav__links a[aria-current=location],.nav .menu-btn[aria-expanded=true],[data-filter][aria-pressed=true]) {
+  background:var(--control-hover);border-color:#ffd09b;box-shadow:var(--control-warm-shadow);color:#fff3df;filter:none;
+}
+@media(max-width:800px) {
+  body .studio-intro {padding:34px}
+  body .studio-hero__grid {gap:24px;padding-bottom:0}
+  body .studio-contact .contact-grid {gap:36px}
+}
+@media(max-width:560px) {
+  body :is(.studio-intro,.portfolio-grid>article,.studio-services .service-grid article,.studio-contact .contact-grid,.studio-contact .contact-details) {border-radius:30px}
+  body .studio-intro {padding:30px 24px 38px}
+  body .studio-contact .contact-details {padding:24px 16px}
 }
